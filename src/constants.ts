@@ -1,4 +1,4 @@
-import { Activity, AlertTriangle, Bug, Flame, Gauge, House, Landmark, Shield, Skull, TrendingUp } from 'lucide-react';
+import { Activity, AlertTriangle, Bug, Flame, Gauge, House, Landmark, Shield, Skull, Target, TrendingUp } from 'lucide-react';
 import { Topic } from './types';
 
 export const CONFIG = {
@@ -22,6 +22,7 @@ export const TOPICS: Topic[] = [
   { id: 'siyaset', name: 'Siyaset', icon: Landmark, color: 'purple', keywords: ['siyaset', 'seçim', 'parti', 'meclis', 'bakan'], twitterKeywords: ['siyaset', 'secim', 'parti'] },
   { id: 'saglik', name: 'Sağlık', icon: Bug, color: 'lime', keywords: ['sağlık', 'hastane', 'doktor', 'covid', 'salgın'], twitterKeywords: ['saglik', 'hastane', 'covid', 'salgin'] },
   { id: 'spor', name: 'Spor', icon: Activity, color: 'orange', keywords: ['spor', 'futbol', 'galatasaray', 'fenerbahçe', 'beşiktaş', 'trabzonspor'], twitterKeywords: ['spor', 'futbol', 'gs', 'fb', 'bjk', 'ts'] },
+  { id: 'savas', name: 'Savaş', icon: Target, color: 'rose', keywords: ['savaş', 'war', 'çatışma', 'füze', 'askeri', 'israil', 'filistin', 'rusya', 'ukrayna'], twitterKeywords: ['savas', 'war', 'catisma', 'fuze', 'askeri', 'ordu'] },
 ];
 
 export const COLOR_PALETTE = {
@@ -31,5 +32,6 @@ export const COLOR_PALETTE = {
   siber: '#06b6d4',
   siyaset: '#a855f7',
   saglik: '#84cc16',
-  spor: '#f97316'
+  spor: '#f97316',
+  savas: '#f43f5e'
 };

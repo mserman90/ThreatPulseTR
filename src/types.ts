@@ -2,7 +2,7 @@ export interface Topic {
   id: string;
   name: string;
   icon: any; // We'll map Lucide icons here later, or pass the name
-  color: 'amber' | 'red' | 'green' | 'cyan' | 'purple' | 'lime' | 'orange';
+  color: 'amber' | 'red' | 'green' | 'cyan' | 'purple' | 'lime' | 'orange' | 'rose';
   keywords: string[];
   twitterKeywords: string[];
 }

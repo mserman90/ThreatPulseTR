@@ -380,6 +380,27 @@ export function useThreatPulse() {
     setAlarmHistory(prev => prev.map(a => a.id === id ? { ...a, acknowledged: true } : a));
   };
   
+  const exportCSV = useCallback(() => {
+    let csv = '\uFEFF'; 
+    csv += 'Zaman,Konu,Toplam Veri,Tweet,Haber,Z-Skoru\n';
+    
+    alarmHistory.forEach(alarm => { 
+        let tweetCount = 0;
+        if (alarm.tweets) tweetCount = alarm.tweets.length;
+        
+        let newsCount = 0;
+        if (alarm.news) newsCount = alarm.news.length;
+        
+        csv += `${new Date(alarm.timestamp).toISOString()},${alarm.topicName},${alarm.count},${tweetCount},${newsCount},${alarm.zScore.toFixed(3)}\n`; 
+    });
+    
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `threatpulse-tr-${new Date().toISOString().split('T')[0]}.csv`;
+    link.click();
+  }, [alarmHistory]);
+
   const calculateZScore = (topicId: string) => {
      return calculateZScoreForTopic(topicId, twitterTopicCounts, newsTopicCounts, twitterHistory, newsHistory);
   };
@@ -395,6 +416,6 @@ export function useThreatPulse() {
     alarms, alarmHistory,
     stats, lastUpdate, isLoading,
     fetchAllData, acknowledgeAlarm,
-    calculateZScore
+    calculateZScore, exportCSV
   };
 }

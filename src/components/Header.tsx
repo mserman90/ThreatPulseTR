@@ -14,7 +14,7 @@ ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, BarEleme
 
 export const Header = ({ 
     backendConnected, lastUpdate, stats, threshold, setThreshold, 
-    soundEnabled, setSoundEnabled, fetchAllData 
+    soundEnabled, setSoundEnabled, fetchAllData, exportCSV 
 }: any) => {
     return (
         <header className="relative bg-bg-secondary border-b border-border-subtle overflow-hidden">
@@ -67,6 +67,9 @@ export const Header = ({
                         </button>
                         <button onClick={() => setSoundEnabled(!soundEnabled)} className="p-2 rounded-lg bg-bg-card border border-border-subtle hover:border-cyan-500 transition-colors">
                             {soundEnabled ? <Volume2 className="text-cyan-400 w-4 h-4" /> : <VolumeX className="text-gray-500 w-4 h-4" />}
+                        </button>
+                        <button onClick={exportCSV} className="px-3 py-2 rounded-lg bg-bg-card border border-border-subtle hover:border-amber-500 transition-colors text-sm flex items-center gap-2">
+                            <FileDown className="text-amber-400 w-4 h-4" /><span>CSV</span>
                         </button>
                     </div>
                 </div>
